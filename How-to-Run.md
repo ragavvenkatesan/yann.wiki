@@ -66,7 +66,7 @@ Parameters related to datasets are defined in `data_params`. They are:
 * `mlp_activations`: is an array. Provide one activation function per MLP layer. Options: `ReLU`, `Sigmoid`, `Softmax` and `Tanh`.
 * `cnn_activations`: is an array. Provide one activation function per CNN layer. Options are same as above.
 * `dropout`  is a flag for dropout / backprop .Use along with `dropout_rates` an array for various probabilities of dropouts. One for each layer and one for input. The length of this array should be `number of MLP layers + 1`
-* `nkerns` is an array that defines the number of feature maps at each CNN layer
+* `nkerns` is an array that defines the number of feature maps at each CNN layer. This is supplied in the boilerplate.
 * `outs` is the number of output softmax nodes (or max-margin) required. Usually defined by number of unique labels to map network outputs to, or number of classes to classify.
 * `filter_size` is an array that defines the size of the CNN receptive field. One for each CNN layer. 
 * `pooling_size` is an array that defines the CNN pooling size. One for each CNN layer.

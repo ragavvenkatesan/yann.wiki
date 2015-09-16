@@ -22,7 +22,7 @@ The code that is here in this repository has the following features, among many 
 
 * Entire network can be saved and reloaded: Save down a trained network, load it at a later time and just run testing. This is useful when testing large models or wanting to save down various models and compare at a later time. 
 
-* Maxout networks and mixedout networks[6,7].
+* Maxout networks and mixedout networks [6,7].
 
 * My personal paper on convolutionally connecting the feature maps [8].
    

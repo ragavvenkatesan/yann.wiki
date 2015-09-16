@@ -40,6 +40,7 @@ Parameters related to datasets are defined in `data_params`. They are:
          + `mnist_rotated_bg`, 
          + `cifar10`, 
          + `caltech101`. 
+         + `caltech256`.
       
     Use the `loc` variable to supply one of the options above for loading that particular `skdata`. Information on these datasets can be found in [skdata](https://jaberg.github.io/skdata/) page. 
 
@@ -65,20 +66,39 @@ Parameters related to datasets are defined in `data_params`. They are:
 * `validate_after_epochs`: one round of validation will be performed after these many epochs.
 * `mlp_activations`: is an array. Provide one activation function per MLP layer. Options: `ReLU`, `Sigmoid`, `Softmax` and `Tanh`.
 * `cnn_activations`: is an array. Provide one activation function per CNN layer. Options are same as above.
-* `dropout`  is a flag for dropout / backprop .Use along with `dropout_rates` an array for various probabilities of dropouts. One for each layer and one for input. The length of this array should be `number of MLP layers + 1`
-* `nkerns` is an array that defines the number of feature maps at each CNN layer. This is supplied in the boilerplate.
-* `outs` is the number of output softmax nodes (or max-margin) required. Usually defined by number of unique labels to map network outputs to, or number of classes to classify.
-* `filter_size` is an array that defines the size of the CNN receptive field. One for each CNN layer. 
-* `pooling_size` is an array that defines the CNN pooling size. One for each CNN layer.
+* `mlp_dropout` and `cnn_dropout` are flags for dropout / backprop. Use along with `mlp_dropout_rates` and `cnn_dropout_rates` - arrays for various probabilities of dropouts[1]. One for each layer and one for input (mlp). The length of this array should be `number of MLP layers + 1` and `number of CNN layers`
+* `nkerns` is an array that defines the number of feature maps at each CNN layer. 
+* `outs` is the number of output softmax nodes (or max-margin ) required. Usually defined by number of unique labels to map network outputs to, or number of classes to classify.
+* `filter_size` is an array that defines the size of the CNN receptive field. One for each CNN layer. Provide in a tuple. If a 3-tuple is provided, then the feature maps are also convolutionally connected. The first location refers to the `depth`, second to the `height` and third to the `width`[8].
+* `pooling_size` is an array that defines the CNN pooling size. One for each CNN layer. Tupling same as above/
 * `num_nodes` is an array that defines the number of nodes in each MLP layer. This is also an array, one for each MLP layer.
 * `svm_flag`: Flag that defines the last layer. `False` implies logistic regression, `True` implies max-margin hinge loss.  
- 
+* `max_out = 0` implies no maxout. `max_out = 1` is standard maxout[6], `max_out = 2` is a meanout and `max_out = 3` is mixed out [7].  Use `cnn_maxout` and `mlp_maxout` to control the maxout rates. 
+
 ### Visualization parameters.
 
 * `visualize_flag` set True makes the CNN save down filters, activations for random images.
-*  `display_flag`  will make image be displayed.
+* `display_flag`  will make image be displayed.
 
 
 Using only these features one must be able to run some sophisticated network designs. 
+
+***
+# References
+[1]   Srivastava, Nitish, et al. "Dropout: A simple way to prevent neural networks from overfitting." The Journal of Machine Learning Research 15.1 (2014): 1929-1958.
+
+[2]   John Duchi, Elad Hazan, and Yoram Singer. 2011. Adaptive subgradient methods for online learning and stochastic optimization. JMLR
+
+[3]   Polyak, Boris Teodorovich. "Some methods of speeding up the convergence of iteration methods." USSR Computational Mathematics and Mathematical Physics 4.5 (1964): 1-17. Implementation was adapted from Sutskever, Ilya, et al. "On the importance of initialization and momentum in deep learning." Proceedings of the 30th international conference on machine learning (ICML-13). 2013.
+
+[4]   Nesterov, Yurii. "A method of solving a convex programming problem with convergence rate O (1/k2)."   Soviet Mathematics Doklady. Vol. 27. No. 2. 1983. Adapted from [Sebastien Bubeck's](https://blogs.princeton.edu/imabandit/2013/04/01/acceleratedgradientdescent/) blog.
+
+[5] Yann N. Dauphin, Harm de Vries, Junyoung Chung, Yoshua Bengio,"RMSProp and equilibrated adaptive learning rates for non-convex optimization", or arXiv:1502.04390v1
+
+[6] Goodfellow, Ian J., et al. “Maxout networks.” arXiv preprint arXiv:1302.4389 (2013).
+
+[7] Yu, Dingjun, et al. “Mixed Pooling for Convolutional Neural Networks.” Rough Sets and Knowledge Technology. Springer International Publishing, 2014. 364-375.
+
+[8] Ragav Venkatesan, Baoxin Li, "Sparse, local and shared connection of feature maps" 
 
 *** 

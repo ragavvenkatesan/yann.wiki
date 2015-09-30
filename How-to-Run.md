@@ -2,9 +2,11 @@
 
 I am not going to explain the details of the code explicitly. If you are in a position to want to change, probably this code is already too easy and obvious for you to understand and make these changes. If there are particular queries, raise an issue and I would love to respond. I would just explain the input parameters that help in running and also what to expect out of the output once ran. I am though working on a Sphinx Documentation which I will replace the temporary site on [gh-pages](http://ragavvenkatesan.github.io/Convolutional-Neural-Networks/). 
 
-**TL;DR** Run __init__.py in src folder. as `python __init__.py` 
+**TL;DR** Run __init__.py in src folder. as `python __init__.py` after running `init_dataset.py` to setup the dataset and supplying the produced output in the `_datasets` directory in the `__init__.py` file `dataset` option. If the directory `_datasets` doesn't exist. There might be an error. 
 
-There are some parameters that govern the working of the code. They are semantically grouped together in the boilerplate. I will explain most of them here, those that are unexplained are usually easy to understand. I will add more documentation as and when I have time. 
+The code requires the presence of dataset setup by the code `init_dataset.py` in the `_datasets` directory. Run that code first and setup some dataset. Then run `__init__.py` using the dataset thus initiated. 
+
+There are some parameters that govern the working of the main code. They are semantically grouped together in the boilerplate. I will explain most of them here, those that are unexplained are usually easy to understand. I will add more documentation as and when I have time. 
 
 ### Optimization Related:
 The first set of parameters is `optimization_params`. This contains packaged, the parameters that deal with optimization. Most parameters are easily recognizable in commentary. I will provide more details about others. 

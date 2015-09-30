@@ -60,7 +60,7 @@ Parameters related to datasets are defined in `data_params`. They are:
 * `load_batches`: used to load data in batches from `skdata`, if not using, set it to `-1`. As of now used in `caltech101`. 
 * `height`, `width`, `channels`: refer to the image itself. An assertion error will be thrown if these conditions are not properly set.
 
-
+* `preprocess_params` all take boolean values that perform the said preprocessing. `gray` converts image into grayscale. Note that ZCA needs to perform a huge SVD operation and might take a lot of time. 
 
 ### Network Architecture. 
 `arch_params` deals with parameters for the architecture of the network. Use this variable to arrive at a particular network architecture. 

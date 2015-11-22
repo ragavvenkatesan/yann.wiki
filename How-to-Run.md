@@ -30,7 +30,7 @@ Files are defined in `filname_params`.
 * `save_network_name` saved the network down in this name. ( this is not implemented in samosa yet )
 
 ### Dataset Parameters:
-Setup the dataset first using the `init_dataset.py' file. The File encoded all the dataset related information such as `batch_size` others, performs some pre-processing and then encodes them all with a unique random name and stores them in the `_datasets` folder. Once that is done, you can use the folder to run the code. Within the folder, the actual `data_params` is pickled into a pickle file that contains all needed information already. 
+Setup the dataset first using the `init_dataset.py` file. The File encoded all the dataset related information such as `batch_size` others, performs some pre-processing and then encodes them all with a unique random name and stores them in the `_datasets` folder. Once that is done, you can use the folder to run the code. Within the folder, the actual `data_params` is pickled into a pickle file that contains all needed information already. 
 
 Although not to be used, a method is also provided to reset this `data_params` pickle file. 
 

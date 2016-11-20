@@ -1,1 +1,1 @@
-Refer to the [documentation](http://www.public.asu.edu/~rvenka10/_yann/)
+Refer to the [documentation](http://www.yann.net)
